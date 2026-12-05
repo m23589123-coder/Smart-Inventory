@@ -1,0 +1,271 @@
+@media (max-width: 1360px) {
+  .stat-grid.five {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .demo-chip {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .grid-main,
+  .form-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-side {
+    position: static;
+  }
+}
+
+/* Tablet and below: the sidebar becomes a drawer. */
+@media (max-width: 1024px) {
+  .app-main {
+    margin-inline-start: 0;
+  }
+
+  .sidebar {
+    z-index: 55;
+    width: min(290px, 86vw);
+    visibility: hidden;
+    transform: translateX(-100%);
+  }
+
+  [dir='rtl'] .sidebar {
+    transform: translateX(100%);
+  }
+
+  .sidebar.is-open,
+  [dir='rtl'] .sidebar.is-open {
+    visibility: visible;
+    transform: none;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .scrim {
+    z-index: 50;
+  }
+
+  .sidebar-close {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+  }
+
+  .collapse-btn {
+    display: none;
+  }
+
+  .nav-group a {
+    min-height: 44px;
+  }
+
+  .icon-btn.menu-btn {
+    display: inline-grid;
+  }
+
+  /* Comfortable touch targets */
+  :root {
+    --control-h: 44px;
+  }
+
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .btn-sm,
+  .alert-actions .btn {
+    height: 40px;
+  }
+
+  .tabs-segmented button {
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 760px) {
+  main {
+    padding: 18px 14px 28px;
+    gap: 14px;
+  }
+
+  .topbar {
+    gap: 8px;
+    padding-inline: 10px;
+  }
+
+  .permission-banner,
+  .app-footer {
+    padding-inline: 14px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .stat-grid,
+  .stat-grid.five {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-grid.five > :last-child,
+  .stat-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: 1.3rem;
+  }
+
+  .stat-top .icon-chip {
+    width: 30px;
+    height: 30px;
+  }
+
+  .settings-grid,
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-actions > span {
+    grid-column: 1 / -1;
+  }
+
+  .quick-actions .btn {
+    height: auto;
+    min-height: 48px;
+    padding-block: 6px;
+    white-space: normal;
+  }
+
+  .search-input {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .toolbar {
+    padding: 12px 14px;
+  }
+
+  .toolbar .filter-dropdown {
+    flex: 1 1 100%;
+  }
+
+  .filter-dropdown select {
+    flex: 1;
+    max-width: none;
+  }
+
+  .search-input input,
+  .global-search input,
+  .form-field input,
+  .form-field select {
+    font-size: 16px; /* prevents zoom on focus in mobile browsers */
+  }
+
+  .list-meta {
+    display: none;
+  }
+
+  .movement-list > li {
+    flex-wrap: wrap;
+    padding-inline: 14px;
+  }
+
+  .alert-feed > li {
+    flex-wrap: wrap;
+    padding-inline: 14px;
+  }
+
+  .alert-feed .alert-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .search-results,
+  .notification-panel {
+    position: fixed;
+    top: calc(var(--topbar-h) + 4px);
+    inset-inline: 8px;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .lang-btn span {
+    display: none;
+  }
+
+  .lang-btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .global-search input {
+    padding-inline-end: 6px;
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions > * {
+    flex: 1;
+  }
+
+  .facts,
+  .choices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .movement-list .badge {
+    display: none;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .page-actions,
+  .tabs,
+  .app-footer,
+  .permission-banner,
+  .toast-region,
+  .table-footer .pagination,
+  .mobile-sort {
+    display: none !important;
+  }
+
+  .app-main {
+    margin: 0 !important;
+  }
+
+  main {
+    padding: 0;
+    animation: none;
+  }
+
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  :root {
+    background: #fff;
+  }
+}
